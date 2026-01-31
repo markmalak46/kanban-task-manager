@@ -1,0 +1,80 @@
+@if (open) {
+
+<div class="task-backdrop position-fixed d-flex justify-content-center align-items-center"
+    (click)="onBackdropClick($event)">
+    <div class="task-modal card border-0 rounded-4" (click)="$event.stopPropagation()">
+        <div class="d-flex custom-title align-items-center justify-content-between px-4 py-3">
+            <h2 class="m-0 fs-5">
+                {{ mode === 'create' ? 'Create New Task' : 'Edit Task' }}
+            </h2>
+
+            <button type="button" class="btn btn-light rounded-3 py-0" (click)="close.emit()" aria-label="Close">
+                <span class="fs-4 text-body">×</span>
+            </button>
+        </div>
+
+        <div class="border-top"></div>
+
+        <form class="px-4 py-3" [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="mb-2">
+                <label class="form-label custom-fsize mb-1 text-body">
+                    Task Title <span class="text-danger">*</span>
+                </label>
+
+                <input type="text" class="form-control rounded-3 py-2" placeholder="What needs to be done?"
+                    formControlName="title"
+                    [class.is-invalid]="form.controls.title.touched && form.controls.title.invalid" />
+
+                @if (form.controls.title.touched && form.controls.title.errors?.['required']) {
+                <div class="invalid-feedback d-block fs-12">Task title is required</div>
+                }
+
+                @if (form.controls.title.touched && form.controls.title.errors?.['minlength']) {
+                <div class="invalid-feedback d-block fs-12">Minimum 3 characters</div>
+                }
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label custom-fsize mb-1 text-body">Priority</label>
+                    <select class="form-select rounded-3 py-2" formControlName="priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label class="form-label custom-fsize mb-1 text-body">Due Date</label>
+                    <input type="date" class="form-control rounded-3 py-2" formControlName="dueDate" />
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <label class="form-label custom-fsize mb-1 text-body">Description</label>
+
+                <textarea rows="4" class="form-control rounded-3 py-2" placeholder="Add more details about this task..."
+                    formControlName="description"
+                    [class.is-invalid]="form.controls.description.touched && form.controls.description.invalid"></textarea>
+
+                <div class="d-flex justify-content-between align-items-center mt-1">
+                    <div class="text-muted fs-12">
+                        {{ (form.value.description?.length || 0) }}/500
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="button" class="btn btn-light w-50 rounded-3 py-2" (click)="close.emit()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn text-white w-50 rounded-3 py-2 add-btn">
+                    <span class="me-2 fw-bold">+</span>
+                    {{ mode === 'create' ? 'Add Task' : 'Save Changes' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+}

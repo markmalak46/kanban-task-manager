@@ -1,0 +1,36 @@
+.task-backdrop {
+    inset: 0;
+    background: rgba(16, 24, 40, .55);
+    z-index: 99;
+}
+
+.task-modal {
+    width: 550px;
+    box-shadow: 0 30px 80px rgba(16, 24, 40, .25);
+    overflow: hidden;
+}
+
+.custom-title {
+    color: rgb(45, 44, 46);
+}
+
+.custom-fsize {
+    font-size: 14px;
+}
+
+textarea {
+    resize: none;
+}
+
+.fs-12 {
+    font-size: 12px;
+}
+
+.add-btn {
+    border: 0;
+    background-color: oklch(0.511 0.262 276.966);
+}
+
+.add-btn:hover {
+    background-color: oklch(53.333% 0.27379 290.86);
+}

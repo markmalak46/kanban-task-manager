@@ -1,0 +1,77 @@
+<article class="taskCard card border-0 rounded-4">
+  <div class="card-body p-3">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <div class="d-flex align-items-center gap-2 fw-bold card-number">
+        <span class="bullet rounded-circle" [class.todo]="task.status==='todo'"
+          [class.prog]="task.status==='in-progress'" [class.done]="task.status==='done'"></span>
+
+        <span>#{{ task.order + 1 | number:'3.0-0' }}</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 taskTools">
+        <button type="button" class="iconBtn border-0 p-0" (click)="edit()">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button type="button" class="iconBtn border-0 p-0" (click)="remove()">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+    </div>
+
+    <h3 class="text-dark mb-2 fs-6">{{ task.title }}</h3>
+
+    <div class="mb-3">
+      <span class="badge rounded-5 priority" [class.low]="task.priority === 'low'"
+        [class.medium]="task.priority === 'medium'" [class.high]="task.priority === 'high'">
+        {{ task.priority | uppercase }}
+      </span>
+    </div>
+
+    <div class="card-time mb-2">
+      <i class="fa-regular fa-clock"></i>
+      {{ getTimeAgo(task.updatedAt) }}
+    </div>
+
+    <div class="divider my-2"></div>
+
+    <div class="d-flex justify-content-between align-items-center gap-2">
+
+      @if (task.status === 'todo') {
+      <button class="pillBtn border-0 fw-bold rounded-3 d-flex justify-content-center align-items-center pillStart"
+        type="button" (click)="moveTo('in-progress')">
+        <i class="fa-solid fa-play me-1"></i> Start
+      </button>
+
+      <button class="pillBtn border-0 fw-bold rounded-3 d-flex justify-content-center align-items-center pillComplete"
+        type="button" (click)="moveTo('done')">
+        <i class="fa-solid fa-check me-1"></i> Complete
+      </button>
+      }
+
+      @if (task.status === 'in-progress') {
+      <button class="pillBtn border-0 fw-bold rounded-3 d-flex justify-content-center align-items-center pillBack"
+        type="button" (click)="moveTo('todo')">
+        <i class="fa-solid fa-rotate-left me-1"></i> To Do
+      </button>
+
+      <button class="pillBtn border-0 fw-bold rounded-3 d-flex justify-content-center align-items-center pillComplete"
+        type="button" (click)="moveTo('done')">
+        <i class="fa-solid fa-check me-1"></i> Complete
+      </button>
+      }
+
+      @if (task.status === 'done') {
+      <button class="pillBtn border-0 fw-bold rounded-3 d-flex justify-content-center align-items-center pillBack"
+        type="button" (click)="moveTo('todo')">
+        <i class="fa-solid fa-rotate-left me-1"></i> To Do
+      </button>
+
+      <button class="pillBtn border-0 fw-bold rounded-3 d-flex justify-content-center align-items-center pillStart"
+        type="button" (click)="moveTo('in-progress')">
+        <i class="fa-solid fa-play me-1"></i> Start
+      </button>
+      }
+
+    </div>
+  </div>
+</article>

@@ -1,0 +1,22 @@
+.top-bar{
+  background: linear-gradient(90deg, var(--purple1), var(--purple2));
+  box-shadow: 0 8px 24px rgba(91,67,255,.25);
+}
+
+.addBtn{
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,.18);
+}
+
+.addBtn:hover{background: rgba(255,255,255,.24); }
+
+.footer{
+  background-color: #040d33;
+  color: #cbd5f5;
+  font-size: 15px;
+}
+
+.footer i{
+  color: #f65656; 
+}

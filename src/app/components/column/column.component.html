@@ -1,0 +1,38 @@
+<section class="colCard card border-1 shadow-md rounded-4">
+  <div class="card-body p-3">
+    <div class="d-flex align-items-center gap-2 pb-3 border-bottom">
+      <span class="badge rounded-4 d-flex align-items-center justify-content-center" [class.todo]="status === 'todo'"
+        [class.prog]="status === 'in-progress'" [class.done]="status === 'done'">
+        <i class="fa-solid text-lg" [class.fa-clipboard-list]="status === 'todo'"
+          [class.text-slate-500]="status === 'todo'" [class.fa-spinner]="status === 'in-progress'"
+          [class.fa-spin]="status === 'in-progress'" [class.text-amber-500]="status === 'in-progress'"
+          [class.fa-circle-check]="status === 'done'" [class.text-emerald-500]="status === 'done'"></i>
+      </span>
+
+      <div>
+        <div class="title fw-bold fs-6">{{ title }}</div>
+        <div class="task">
+          {{ list.length }} {{ list.length === 1 ? 'task' : 'tasks' }}
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-3 d-flex flex-column gap-3">
+@for (t of list; track t.id) {
+  <app-task-card
+    [task]="t"
+    (editClick)="onEditId($event)"
+  ></app-task-card>
+}
+
+
+      @if (list.length === 0) {
+      <div class="emptyState d-flex flex-column justify-content-center align-items-center py-5">
+        <i class="fa-solid fa-folder-open emptyIcon"></i>
+        <div class="emptyTitle mt-2">No tasks yet</div>
+        <div class="emptySub mt-1">Click + to add one</div>
+      </div>
+      }
+    </div>
+  </div>
+</section>

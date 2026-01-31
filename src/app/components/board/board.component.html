@@ -1,0 +1,40 @@
+<div class="d-flex flex-column min-vh-100">
+  <header class="top-bar text-white">
+    <div class="container-xl d-flex align-items-center justify-content-between py-2 px-4">
+      <div class="d-flex align-items-center py-2 gap-2 fw-bold">
+        <i class="fa-solid fa-table-list fs-4"></i>
+        <span class="fs-5">Kanban</span>
+      </div>
+
+      <button class="addBtn btn btn-sm text-white d-flex align-items-center border-0 rounded-3 justify-content-center"
+        type="button" (click)="createTask()">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container-xl">
+      <div class="row g-4">
+        @for (col of columns; track col.status) {
+        <div class="col-12 col-lg-4">
+          <app-column [title]="col.title" [status]="col.status" (editTask)="EditTask($event)"></app-column>
+        </div>
+        }
+      </div>
+    </div>
+
+    <app-task-modal [open]="isModalOpen" [mode]="modalMode" [task]="selectedTask" (close)="closeModal()"
+      (submitForm)="onModalSubmit($event)"></app-task-modal>
+  </main>
+
+  <footer class="footer mt-auto">
+    <div class="container-xl text-center py-3">
+      <span>
+        Made with
+        <i class="fa-solid fa-heart mx-1"></i>
+        by Route Academy
+      </span>
+    </div>
+  </footer>
+</div>
